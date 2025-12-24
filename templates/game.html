@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="game-wrapper">
+    <div class="header-info">
+        <div class="score-container">
+            <div class="score-title">SCORE</div>
+            <div id="score-value">0</div>
+        </div>
+        <button onclick="restartGame()" class="btn-new-game">New Game</button>
+    </div>
+
+    <div id="game-board"></div>
+
+    {% if current_user.is_authenticated %}
+        <p class="save-hint">Game over? Your score will auto-save to the database.</p>
+    {% else %}
+        <p class="save-hint"><a href="{{ url_for('login') }}">Login</a> to save your high score!</p>
+    {% endif %}
+
+    <div id="game-config" 
+         data-logged-in="{{ current_user.is_authenticated | tojson }}"
+         style="display: none;">
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+{% endblock %}

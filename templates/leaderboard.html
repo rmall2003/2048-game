@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="leaderboard-box">
+    <h2>🏆 Top Players</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for score, user in scores %}
+            <tr>
+                <td>#{{ loop.index }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ score.score_value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

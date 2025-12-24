@@ -1,0 +1,198 @@
+/* --- GLOBAL RESETS --- */
+* {
+    box-sizing: border-box; /* Crucial for responsive sizing */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #faf8ef;
+    margin: 0;
+    color: #776e65;
+    /* Prevent "pull-to-refresh" effect on mobile while swiping */
+    overscroll-behavior-y: none; 
+}
+
+/* --- NAVIGATION --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #bbada0;
+    color: white;
+}
+
+.nav-brand {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* --- MAIN CONTAINER --- */
+.container {
+    width: 100%;
+    max-width: 500px; /* Limits width on desktop */
+    margin: 0 auto;
+    padding: 15px;
+    text-align: center;
+}
+
+/* --- AUTH BOX (Login/Signup) --- */
+.auth-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    max-width: 350px; /* Responsive width */
+    width: 100%;
+    margin: 30px auto;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #8f7a66;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* --- GAME HEADER --- */
+.game-wrapper {
+    margin-top: 10px;
+}
+
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.score-container {
+    background: #bbada0;
+    padding: 5px 15px;
+    border-radius: 6px;
+    color: white;
+    min-width: 80px;
+}
+
+.score-title { font-size: 10px; text-transform: uppercase; color: #eee4da; }
+#score-value { font-size: 20px; font-weight: bold; }
+
+.btn-new-game {
+    width: auto; /* Allow button to shrink */
+    padding: 10px 20px;
+}
+
+/* --- GAME BOARD (The core responsive part) --- */
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+    background: #bbada0;
+    padding: 10px;
+    border-radius: 6px;
+    
+    /* RESPONSIVE DIMENSIONS */
+    width: 100%; 
+    max-width: 400px; /* Don't get too big on desktop */
+    
+    /* Keep it a perfect square based on width */
+    aspect-ratio: 1 / 1; 
+    
+    margin: 0 auto;
+    position: relative;
+    touch-action: none; /* Disables browser scrolling on the board */
+}
+
+/* --- TILES --- */
+.tile {
+    width: 100%;
+    height: 100%;
+    background: #cdc1b4;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Responsive Font Sizing */
+    font-size: clamp(1.5rem, 6vw, 2.5rem); 
+    
+    font-weight: bold;
+    color: #776e65;
+    animation: pop 0.2s ease-in;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+/* --- TILE COLORS --- */
+.tile-2 { background: #eee4da; }
+.tile-4 { background: #ede0c8; }
+.tile-8 { background: #f2b179; color: #f9f6f2; }
+.tile-16 { background: #f59563; color: #f9f6f2; }
+.tile-32 { background: #f67c5f; color: #f9f6f2; }
+.tile-64 { background: #f65e3b; color: #f9f6f2; }
+.tile-128 { background: #edcf72; color: #f9f6f2; font-size: 2rem; }
+.tile-256 { background: #edcc61; color: #f9f6f2; font-size: 2rem; }
+.tile-512 { background: #edc850; color: #f9f6f2; font-size: 2rem; }
+.tile-1024 { background: #edc53f; color: #f9f6f2; font-size: 1.5rem; }
+.tile-2048 { background: #edc22e; color: #f9f6f2; font-size: 1.5rem; box-shadow: 0 0 10px 5px rgba(243, 215, 116, 0.4); }
+
+/* --- LEADERBOARD TABLE --- */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.9rem; }
+th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+th { background-color: #bbada0; color: white; }
+
+/* --- MOBILE SPECIFIC FIXES --- */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        margin: 0 5px;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    #game-board {
+        /* Slightly tighter gap on mobile */
+        gap: 8px; 
+        padding: 8px;
+    }
+}
