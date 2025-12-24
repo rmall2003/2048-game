@@ -104,7 +104,8 @@ def leaderboard():
     top_scores = db.session.query(Score, User).join(User).order_by(Score.score_value.desc()).limit(10).all()
     return render_template('leaderboard.html', scores=top_scores)
 # Create tables automatically when the app loads
+with app.app_context():
+        db.create_all() 
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()  # Creates the database file
+    # Creates the database file
     app.run(debug=True)
